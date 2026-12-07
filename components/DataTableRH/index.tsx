@@ -298,10 +298,8 @@ const DataTableRH: React.FC<DataTableProps> = (props) => {
             {/* <div>Detalle</div> */}
           </div>
           <div className={styles.body}>
-            {props.data
-              .filter((item) => item.close_status === 1)
-              .map((item, index) => (
-                <div key={index} className={styles.dataTableItem}>
+            {props.data.map((item, index) => (
+              <div key={index} className={styles.dataTableItem}>
                 <div>
                   {item.close_status === 1 && (
                     <input
@@ -322,14 +320,16 @@ const DataTableRH: React.FC<DataTableProps> = (props) => {
                   </p>
                 </div>
                 <div className={styles.status}>
-                  <p>{item.aptitud || '-'}</p>
+                  {item.close_status === 1 && <p>{item.aptitud || '-'}</p>}
                 </div>
                 <div className={styles.description}>
-                  <FontAwesomeIcon
-                    icon={faFilePdf}
-                    width={'28px'}
-                    onClick={() => downloadCertificadoFile(item.cdg_fmed)}
-                  />
+                  {item.close_status === 1 && (
+                    <FontAwesomeIcon
+                      icon={faFilePdf}
+                      width={'28px'}
+                      onClick={() => downloadCertificadoFile(item.cdg_fmed)}
+                    />
+                  )}
                 </div>
                 {/* <div className={styles.dataTableItemActions}>
                   <Button key={index} label='Ver más' onClick={() => showDetailView(`${item.cdg_fmed}`)} />

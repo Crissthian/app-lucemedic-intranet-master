@@ -736,10 +736,8 @@ const DataTable: React.FC<DataTableProps> = (props) => {
             )}
           </div>
           <div className={styles.dataTableBody}>
-            {props.data
-              .filter((item) => item.close_status === 1)
-              .map((item, index) => (
-                <div key={index} className={styles.dataTableItem}>
+            {props.data.map((item, index) => (
+              <div key={index} className={styles.dataTableItem}>
                 <div>
                   {item.close_status === 1 && (
                     <input
@@ -759,7 +757,9 @@ const DataTable: React.FC<DataTableProps> = (props) => {
                     <span>Tipo de examen: {item.t_examen}</span>
                   </p>
                 </div>
-                <div className={styles.columnAptitud}>{item.aptitud}</div>
+                <div className={styles.columnAptitud}>
+                  {item.close_status === 1 && item.aptitud}
+                </div>
                 <div
                   className={styles.columnCertificado}
                   aria-description='boton de descargar certificado'
