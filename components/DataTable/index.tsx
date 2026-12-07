@@ -825,7 +825,6 @@ const DataTable: React.FC<DataTableProps> = (props) => {
                       label='Ver más'
                       onClick={() => showDetailView(`${item.cdg_fmed}`)}
                       width='100px'
-                      disabled={item.chkproceso}
                     />
                   </div>
                 )}
